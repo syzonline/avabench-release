@@ -1,0 +1,56 @@
+{
+  "_doc": "Per-model run settings for environments/supervise.py (and run_model.sh). Every model runs the same stages, conditions, budget rule and output cap; these entries only say how to reach the model and how hard to drive it. Command-line flags override them. Keys are supervise.py option names with '-' replaced by '_'. 'api_key' is used only when AVABENCH_API_KEY is unset (a local vLLM server needs no key). Entries without 'base_url' take AVABENCH_API_BASE. Values reproduce the paper's runs; the paper reached DeepSeek and GLM through an OpenAI-compatible Chat Completions gateway and Claude through an Anthropic-compatible relay. '{output}' in rate_file stands for the output directory.",
+  "deepseek-v4.1-flash": {
+    "provider": "DeepInfer",
+    "stream": true,
+    "timeout": 300,
+    "workers": 40,
+    "rpm": 70
+  },
+  "glm-5.3": {
+    "provider": "DeepInfer",
+    "stream": true,
+    "timeout": 300,
+    "workers": 40,
+    "rpm": 70
+  },
+  "qwen3.5-27b": {
+    "provider": "vLLM",
+    "base_url": "http://127.0.0.1:8000",
+    "api_key": "EMPTY",
+    "stream": true,
+    "timeout": 600,
+    "stage_workers": {
+      "structural_l4": 8,
+      "structural": 8,
+      "semantic": 12
+    },
+    "rpm": 1000000,
+    "rate_file": "none",
+    "top_p": 0.95,
+    "top_k": 20,
+    "serving_note": "vLLM 0.34.0 on 1xH800; Qwen3.5-27B local bf16 weights; bf16 KV; MTP 3 draft tokens (standard rejection sampling); prefix caching; max_model_len 131072"
+  },
+  "gpt-6-luna": {
+    "provider": "OpenAI-Responses",
+    "base_url": "https://api.openai.com",
+    "stream": false,
+    "timeout": 900,
+    "workers": 48,
+    "rpm": 280,
+    "rate_file": "none",
+    "reasoning_effort": "medium",
+    "service_tier": "flex",
+    "cost_cap": 35
+  },
+  "claude-haiku-5-5": {
+    "provider": "Anthropic-Messages",
+    "base_url": "https://api.anthropic.com/v1",
+    "stream": false,
+    "timeout": 300,
+    "workers": 36,
+    "rpm": 120,
+    "rate_file": "{output}/rate.json",
+    "reasoning_effort": "medium"
+  }
+}

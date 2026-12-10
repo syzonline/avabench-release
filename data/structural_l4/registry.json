@@ -1,0 +1,16 @@
+{
+  "scheme": "enterprise_operations",
+  "suite": "l4",
+  "seed": 0,
+  "domains": [
+    "inventory_fulfillment",
+    "pricing_billing",
+    "procurement_suppliers",
+    "customer_support",
+    "workforce_access",
+    "finance_ledger",
+    "compliance_audit",
+    "contracts_documents"
+  ],
+  "description": "Four-step structural suite; see environments/build_l4.py"
+}

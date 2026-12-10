@@ -1,0 +1,16 @@
+{
+  "qwen3.5-27b": {
+    "model_id": "Qwen/Qwen3.5-27B",
+    "revision": "81a287ca484a5e71148f5beb7f367bb5286d70f9",
+    "local_path": "models/Qwen3.5-27B",
+    "protocol": "qwen3.5",
+    "cache_mode": "copy"
+  },
+  "qwen3-8b": {
+    "model_id": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "local_path": "models/Qwen3-8B",
+    "protocol": "qwen3",
+    "cache_mode": "crop"
+  }
+}

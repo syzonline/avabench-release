@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "avabench"
+version = "1.0.0"
+description = "AvaBench: a controlled reachability benchmark for tool-calling language models, with behavioral and mechanistic experiments"
+readme = "README.md"
+requires-python = ">=3.10"
+# The benchmark, the validators and the API runners use the standard library only.
+dependencies = []
+
+[project.optional-dependencies]
+# Paper statistics, figures and tables (versions that reproduce the paper's PDFs byte for byte).
+analysis = ["numpy==2.5.5", "pandas==3.1.2", "matplotlib==3.11.2"]
+# Mechanism study (stage3/). Install torch for your CUDA build first (the paper used torch 2.12, CUDA 13.0);
+# causal-conv1d==1.6.1 is an optional speed-up for Qwen3.5-27B.
+mechanism = ["torch>=2.12", "transformers==5.24.1", "flash-linear-attention==0.6.0", "numpy"]
+
+[tool.setuptools]
+py-modules = ["common"]
+package-dir = {envtoolbench = "src/envtoolbench"}
+
+[tool.setuptools.packages.find]
+where = [".", "src"]
+include = ["envtoolbench*", "environments*", "stage3*", "analysis*"]
+namespaces = false

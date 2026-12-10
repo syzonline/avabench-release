@@ -1,0 +1,20 @@
+# Experiment outputs, model weights and serving environments are created locally
+outputs/
+models/
+avabench-serving/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# Secrets and editor files
+.env
+*.key
+.DS_Store
+.idea/
+.vscode/
