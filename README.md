@@ -93,10 +93,13 @@ bash scripts/03_mechanism.sh qwen3-8b
 ## Citation
 
 ```bibtex
-@inproceedings{avabench2026,
-  title     = {When Local Progress Misleads: Reachability Judgment and Premature Completion in Tool-Calling Language Models},
-  author    = {Anonymous},
-  booktitle = {Under review},
-  year      = {2026}
+@misc{zhang2026localprogressmisleadsreachability,
+      title={When Local Progress Misleads: Reachability Judgment and Premature Completion in Tool-Calling Language Models}, 
+      author={Shuyang Zhang and Zhichen Dong and Xiangtian Li and Tianying Ji and Chao Yang},
+      year={2026},
+      eprint={2612.17897},
+      archivePrefix={arXiv},
+      primaryClass={cs.AI},
+      url={https://arxiv.org/abs/2612.17897}, 
 }
 ```
